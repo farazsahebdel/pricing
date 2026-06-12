@@ -1,0 +1,24 @@
+schema:
+  - schema.graphqls
+
+exec:
+  filename: generated.go
+  package: graphql
+
+model:
+  filename: models_gen.go
+  package: graphql
+
+resolver:
+  layout: follow-schema
+  dir: .
+  package: graphql
+  filename_template: "{name}.resolvers.go"
+
+models:
+  Ticker:
+    model: pricing/internal/domain.Ticker
+  Exchange:
+    model: pricing/internal/domain.Exchange
+  Time:
+    model: github.com/99designs/gqlgen/graphql.Time

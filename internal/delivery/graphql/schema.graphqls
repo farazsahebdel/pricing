@@ -1,0 +1,28 @@
+scalar Time
+
+enum Exchange {
+  BINANCE
+  KUCOIN
+  GATEIO
+}
+
+type Ticker {
+  exchange: Exchange!
+  symbol: String!
+  price: Float!
+  volume24h: Float!
+  high24h: Float!
+  low24h: Float!
+  change24h: Float!
+  updatedAt: Time!
+}
+
+type Query {
+  prices(exchange: Exchange, symbol: String): [Ticker!]!
+  ticker(exchange: Exchange!, symbol: String!): Ticker
+  markets: [String!]!
+}
+
+type Subscription {
+  priceUpdates(exchange: Exchange, symbol: String): Ticker!
+}
