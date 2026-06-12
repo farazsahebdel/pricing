@@ -90,6 +90,32 @@ All config via environment variables:
 | `SYMBOLS` | `BTC-USDT,ETH-USDT,SOL-USDT` | Trading pairs to track |
 | `LOG_LEVEL` | `info` | Log level (debug, info, warn, error) |
 
+## Tests
+
+All packages have **unit tests** covering parsing, pub/sub, throttling, configuration, logging, and GraphQL resolvers.
+
+```bash
+# Run all tests
+make test
+go test ./... -v
+```
+
+| Package | Tests | What's tested |
+|---|---|---|
+| `pkg/config` | 2 | Default config values, env var overrides |
+| `pkg/logger` | 4 | Valid levels, invalid level fallback, empty string handling |
+| `internal/domain` | 3 | Ticker fields, Exchange constants and string formatting |
+| `internal/provider` | 11 | Parser functions (Binance map, Gate.io, KuCoin), parseFloat/toFloat64 helpers, Hub pub/sub lifecycle, Manager initialization and stop |
+| `internal/repository` | 4 | Invalid DSN handling, embedded migration validation, interface compliance |
+| `cmd/server` | 3 | writeTickersLoop: basic ticker delivery, throttle (1/s per key), context cancellation |
+| `internal/delivery/graphql` | 5 | Query resolvers: prices, filtered prices, single ticker, markets, not-found handling |
+
+> [!NOTE]
+> Repository integration tests (requiring a real PostgreSQL) use build tags. Run with:
+> ```bash
+> go test -tags=integration ./internal/repository/...
+> ```
+
 ## Development
 
 ```bash
